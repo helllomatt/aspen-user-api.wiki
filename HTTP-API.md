@@ -1,23 +1,4 @@
-
-# Generating JWT Keys
-
-In a terminal, type this out:
-```
-openssl genpkey -algorithm RSA -out private.pem -pkeyopt rsa_keygen_bits:2048
-openssl pkey -in private.pem -out public.pem -pubout
-```
-
-Then, move those anywhere you want and load them into the configuration from the `index.php` file.
-
-```php
-ASPEN\Config::loadKeys('private.pem', 'public.pem');
-```
-
-From there, you're all set!
-> There must be a public and private key.
-
-
-# Authenticating Users
+# Authenticating Users via OAuth2
 
 __Method__ `POST`
 ```
@@ -34,11 +15,47 @@ v1/users/authenticate
 __Response__
 ```json
 {
-  "access_token": "<jwt token>",
+  "access_token": "<access token>",
   "expires_in": 86400,
   "token_type": "bearer",
   "scope": null,
   "refresh_token": "<refresh_token>"
+}
+```
+
+# Authenticating Users via Session
+
+__Method__ `POST`
+```
+v1/users/login
+```
+
+|parameter|value|description
+|---|---|---
+|username|_email_|user's email address
+|password|_password_|user's password
+
+__Response__
+```json
+{
+    "status": "success",
+    "data": []
+}
+```
+
+> _Note: this requires you to call the `v1/users/logout/` endpoint_
+
+# Deauthenticating Session Users
+__Method__ `GET`
+```
+v1/users/logout
+```
+
+__Response__
+```json
+{
+    "status": "success",
+    "data": []
 }
 ```
 
@@ -49,7 +66,7 @@ __Method__ `any`
 v1/users/validate-authentication
 ```
 
-__Headers__
+__Headers__ (if using OAuth2)
 ```
 Authorization: Bearer <token>
 ```
@@ -69,7 +86,7 @@ __Response__
 }
 ```
 
-# Refreshing JWTs
+# Refreshing Tokens
 
 __Method__ `POST`
 ```
@@ -85,7 +102,7 @@ v1/users/authenticate
 __Response__
 ```json
 {
-  "access_token": "<jwt token>",
+  "access_token": "<access token>",
   "expires_in": 86400,
   "token_type": "bearer",
   "scope": null,
@@ -213,7 +230,7 @@ __Method__ `POST`
 v1/users/update
 ```
 
-__Headers__
+__Headers__ (if using OAuth2)
 ```
 Authorization: Bearer <token>
 ```
@@ -250,7 +267,7 @@ __Method__ `POST`
 v1/users/change-password
 ```
 
-__Headers__
+__Headers__ (if using OAuth2)
 ```
 Authorization: Bearer <token>
 ```
@@ -280,7 +297,7 @@ __Method__ `POST`
 v1/users/delete
 ```
 
-__Headers__
+__Headers__ (if using OAuth2)
 ```
 Authorization: Bearer <token>
 ```
@@ -311,7 +328,7 @@ __Method__ `GET`
 v1/users/self
 ```
 
-__Headers__
+__Headers__ (if using OAuth2)
 ```
 Authorization: Bearer <token>
 ```
