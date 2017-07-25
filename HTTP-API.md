@@ -351,3 +351,135 @@ __Response__
     "message": "somemessage"
 }
 ```
+
+# Adding Permissions to a User
+__Method__ `POST`
+```
+v1/users/add-permission
+```
+
+__Headers__ (if using OAuth2)
+```
+Authorization: Bearer <token>
+```
+
+|parameter|description
+|---|---
+|user_id|the id of the user to add the permission to
+|name|the name of the permission
+
+__Response__
+```json
+// successful
+{
+    "status": "success",
+    "data": {
+        "permission_added": true
+    }
+}
+
+// error
+{
+    "status": "error",
+    "message": "somemessage"
+}
+```
+
+> You must have specific permission (`give-self-permissions`) to add permissions to yourself (as well as others (but that's implied)).
+
+# Removing Permissions from a User
+__Method__ `POST`
+```
+v1/users/remove-permission
+```
+
+__Headers__ (if using OAuth2)
+```
+Authorization: Bearer <token>
+```
+
+|parameter|description
+|---|---
+|user_id|the id of the user to remove the permission from
+|name|the name of the permission
+
+__Response__
+```json
+// successful
+{
+    "status": "success",
+    "data": {
+        "permission_removed": true
+    }
+}
+
+// error
+{
+    "status": "error",
+    "message": "somemessage"
+}
+```
+
+# Creating Permissions
+__Method__ `POST`
+```
+v1/users/permissions/create
+```
+
+__Headers__ (if using OAuth2)
+```
+Authorization: Bearer <token>
+```
+
+|parameter|description
+|---|---
+|name|the name of the permission
+
+__Response__
+```json
+// successful
+{
+    "status": "success",
+    "data": {
+        "permission_id": 1
+    }
+}
+
+// error
+{
+    "status": "error",
+    "message": "somemessage"
+}
+```
+
+# Deleting Permissions
+__Method__ `POST`
+```
+v1/users/permissions/delete
+```
+
+__Headers__ (if using OAuth2)
+```
+Authorization: Bearer <token>
+```
+
+|parameter|description
+|---|---
+|name|the name of the permission
+
+__Response__
+```json
+// successful
+{
+    "status": "success",
+    "data": {
+        "deleted": true
+    }
+}
+
+// error
+{
+    "status": "error",
+    "message": "somemessage"
+}
+```
